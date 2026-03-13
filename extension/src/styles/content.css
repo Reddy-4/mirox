@@ -1,0 +1,93 @@
+/* Mirox Extension — Reply & Quote AI */
+
+:root {
+  --mirox-neon: #00ff88;
+  --mirox-neon-glow: rgba(0, 255, 136, 0.4);
+  --mirox-cyan: #00ccff;
+  --mirox-dark: #0a0a0a;
+  --mirox-border: rgba(255, 255, 255, 0.15);
+  --mirox-text-dim: #888888;
+}
+
+@keyframes mirox-spin { to { transform: rotate(360deg); } }
+@keyframes mirox-fade-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+.mirox-spin { animation: mirox-spin 1s linear infinite; }
+
+/* Toast notification */
+.mirox-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--mirox-dark);
+  border: 1px solid var(--mirox-neon);
+  color: var(--mirox-neon);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 999999;
+  animation: mirox-fade-in 0.2s ease;
+  box-shadow: 0 0 30px var(--mirox-neon-glow);
+  border-radius: 8px;
+}
+.mirox-toast-error { border-color: #ff4444; color: #ff4444; box-shadow: 0 0 30px rgba(255,68,68,0.3); }
+
+/* Button bar on each tweet */
+.mirox-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  margin-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mirox-btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--mirox-border);
+  border-radius: 6px;
+  color: var(--mirox-text-dim);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.mirox-btn-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Reply button */
+.mirox-btn-reply {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: rgba(0, 255, 136, 0.3);
+  color: var(--mirox-neon);
+}
+.mirox-btn-reply:hover:not(:disabled) {
+  background: rgba(0, 255, 136, 0.2);
+  border-color: var(--mirox-neon);
+  box-shadow: 0 0 15px var(--mirox-neon-glow);
+}
+
+/* Quote button */
+.mirox-btn-quote {
+  background: rgba(0, 204, 255, 0.1);
+  border-color: rgba(0, 204, 255, 0.3);
+  color: var(--mirox-cyan);
+}
+.mirox-btn-quote:hover:not(:disabled) {
+  background: rgba(0, 204, 255, 0.2);
+  border-color: var(--mirox-cyan);
+  box-shadow: 0 0 15px rgba(0, 204, 255, 0.4);
+}

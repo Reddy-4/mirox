@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirox</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;500;600;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --void: #000000;
+      --surface: #0a0a0a;
+      --border: rgba(255,255,255,0.08);
+      --neon: #00ff88;
+      --neon-dim: rgba(0,255,136,0.15);
+      --text: #ffffff;
+      --muted: #666666;
+      --error: #ff4444;
+    }
+
+    body {
+      width: 320px;
+      background: var(--void);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      border: 1px solid var(--border);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      color: var(--neon);
+    }
+    .count-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--neon-dim);
+      border: 1px solid rgba(0,255,136,0.2);
+      border-radius: 999px;
+    }
+    .count-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon);
+    }
+    .count-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--neon);
+      letter-spacing: 0.05em;
+    }
+
+    /* No key screen */
+    #no-key-screen, #main-screen { padding: 20px; }
+
+    .setup-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .setup-desc {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .setup-desc a {
+      color: var(--neon);
+      text-decoration: none;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--neon);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: var(--neon);
+      color: #000;
+      border: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Main screen */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .status-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--neon);
+      text-transform: uppercase;
+    }
+
+    .btn-ghost {
+      padding: 4px 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255,68,68,0.4);
+      color: var(--error);
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--neon);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .info-box {
+      padding: 12px 14px;
+      border: 1px solid rgba(0,255,136,0.15);
+      background: var(--neon-dim);
+      margin-bottom: 4px;
+    }
+
+    .info-box p {
+      font-size: 12px;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    .info-box strong {
+      color: var(--neon);
+    }
+
+    .error-msg {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(255,68,68,0.08);
+      border: 1px solid rgba(255,68,68,0.2);
+      font-size: 11px;
+      color: var(--error);
+      display: none;
+    }
+
+    /* Footer */
+    .popup-footer {
+      padding: 10px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .popup-footer span {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: #333;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <span class="logo">MIROX</span>
+    <div class="count-pill" id="header-count" style="display:none">
+      <div class="count-dot"></div>
+      <span class="count-text" id="header-count-text">0 GENERATED</span>
+    </div>
+  </div>
+
+  <!-- No key screen -->
+  <div id="no-key-screen">
+    <p class="setup-title">Setup Required</p>
+    <p class="setup-desc">
+      Add your free Groq API key to get started.<br />
+      Get one at <a href="https://console.groq.com" target="_blank">console.groq.com</a> — it's free.
+    </p>
+    <div class="input-group">
+      <input type="password" id="api-key-input" placeholder="gsk_..." autocomplete="off" />
+    </div>
+    <button class="btn-primary" id="save-key-btn">SAVE &amp; ACTIVATE</button>
+    <div class="error-msg" id="key-error"></div>
+  </div>
+
+  <!-- Main screen -->
+  <div id="main-screen" style="display:none">
+    <div class="status-row">
+      <div class="status-left">
+        <div class="status-dot"></div>
+        <span class="status-label">Groq Connected</span>
+      </div>
+      <button class="btn-ghost" id="remove-key-btn">Remove Key</button>
+    </div>
+
+    <p class="section-label">Your Stats</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-num" id="total-count">0</span>
+        <span class="stat-label">Total Generated</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" style="color: white; font-size:18px">∞</span>
+        <span class="stat-label">Remaining</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <p>
+        Mirox buttons appear on every tweet on X.com.<br />
+        <strong>Reply</strong> and <strong>Quote</strong> — one click, done.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="popup-footer">
+    <span>OPEN SOURCE · MIT LICENSE</span>
+  </div>
+
+  <script src="src/popup/index.js"></script>
+</body>
+</html>
